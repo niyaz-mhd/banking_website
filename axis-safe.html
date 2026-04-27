@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Axis Safe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="menu">
+            <a href="index.html">Home</a>
+            <a href="personal.html">Personal</a>
+            <a href="business.html">Business</a>
+            <a href="corporate.html">Corporate</a>
+            <a href="nri.html">NRI</a>
+        </div>
+    </nav>
+</header>
+
+<section class="safe-section">
+
+    <h1>Axis Safe - Secure Banking</h1>
+
+    <div class="safe-container">
+
+        <!-- LEFT MENU -->
+        <div class="safe-menu">
+            <div class="menu-item active" data-type="security">Security Features</div>
+            <div class="menu-item" data-type="fraud">Fraud Protection</div>
+            <div class="menu-item" data-type="tips">Safe Banking Tips</div>
+            <div class="menu-item" data-type="report">Report Fraud</div>
+        </div>
+
+        <!-- RIGHT CONTENT -->
+        <div class="safe-content">
+            <div id="safeContentBox"></div>
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+// DATA
+const safeData = {
+
+security: `
+<h2>Security Features</h2>
+<p>Axis Safe provides advanced security mechanisms to protect your financial data and transactions.</p>
+
+<ul>
+<li>Two-factor authentication (OTP)</li>
+<li>Biometric login support</li>
+<li>End-to-end encryption</li>
+<li>Secure session management</li>
+<li>Real-time fraud monitoring</li>
+</ul>
+
+<p>Your safety is our priority with multiple layers of protection.</p>
+`,
+
+fraud: `
+<h2>Fraud Protection</h2>
+<p>We actively monitor suspicious activities and protect your account against fraud.</p>
+
+<ul>
+<li>Instant transaction alerts</li>
+<li>AI-based fraud detection</li>
+<li>Card blocking in one click</li>
+<li>24/7 fraud monitoring team</li>
+</ul>
+
+<p>If any unusual activity is detected, immediate action is taken to secure your account.</p>
+`,
+
+tips: `
+<h2>Safe Banking Tips</h2>
+
+<ul>
+<li>Never share OTP or password with anyone</li>
+<li>Always use secure networks</li>
+<li>Log out after every session</li>
+<li>Do not click on unknown links</li>
+<li>Update your passwords regularly</li>
+</ul>
+
+<p>Stay alert and follow best practices to keep your account safe.</p>
+`,
+
+report: `
+<h2>Report Fraud</h2>
+
+<p>If you notice any suspicious activity, report it immediately.</p>
+
+<div class="report-box">
+    <input type="text" placeholder="Enter Customer ID">
+    <input type="text" placeholder="Describe issue">
+    <button onclick="reportFraud()">Submit Report</button>
+</div>
+
+<p>Our team will review and respond quickly.</p>
+`
+};
+
+
+// LOAD CONTENT
+function loadSafe(type) {
+    document.getElementById("safeContentBox").innerHTML = safeData[type];
+}
+
+
+// MENU CLICK
+document.querySelectorAll(".menu-item").forEach(item => {
+    item.addEventListener("click", () => {
+
+        document.querySelectorAll(".menu-item").forEach(i => i.classList.remove("active"));
+        item.classList.add("active");
+
+        loadSafe(item.dataset.type);
+    });
+});
+
+
+// DEFAULT LOAD
+loadSafe("security");
+
+
+// REPORT FUNCTION
+function reportFraud() {
+    alert("Fraud report submitted successfully");
+}
+
+</script>
+
+</body>
+</html>

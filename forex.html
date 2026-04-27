@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Forex Services</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="menu">
+            <a href="index.html">Home</a>
+            <a href="personal.html">Personal</a>
+            <a href="business.html">Business</a>
+            <a href="corporate.html">Corporate</a>
+            <a href="nri.html">NRI</a>
+        </div>
+    </nav>
+</header>
+
+<section class="forex-section">
+
+    <h1>Forex Services</h1>
+
+    <div class="forex-container">
+
+        <!-- LEFT MENU -->
+        <div class="forex-menu">
+            <div class="menu-item active" data-type="exchange">Currency Exchange</div>
+            <div class="menu-item" data-type="card">Forex Card</div>
+            <div class="menu-item" data-type="remittance">Remittance</div>
+            <div class="menu-item" data-type="faq">FAQs</div>
+        </div>
+
+        <!-- RIGHT CONTENT -->
+        <div class="forex-content">
+            <div id="forexContentBox"></div>
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+// DATA
+const forexData = {
+
+exchange: `
+<h2>Currency Exchange</h2>
+<p>Our forex services allow you to buy and sell foreign currencies at competitive rates. Whether you are traveling abroad or making international payments, we ensure quick and secure transactions.</p>
+
+<ul>
+<li>Competitive exchange rates</li>
+<li>Multiple currency options</li>
+<li>Instant processing</li>
+<li>Available at branches and online</li>
+</ul>
+
+<p>Stay updated with real-time currency trends and exchange rates.</p>
+`,
+
+card: `
+<h2>Forex Card</h2>
+<p>A Forex Card is a prepaid travel card that allows you to carry multiple currencies safely while traveling abroad.</p>
+
+<ul>
+<li>Load multiple currencies</li>
+<li>Secure chip-based card</li>
+<li>Accepted worldwide</li>
+<li>Easy reload options</li>
+<li>Protection against exchange rate fluctuations</li>
+</ul>
+
+<p>Enjoy hassle-free travel without carrying cash.</p>
+`,
+
+remittance: `
+<h2>International Remittance</h2>
+<p>Send and receive money globally with our fast and secure remittance services.</p>
+
+<ul>
+<li>Transfer funds abroad easily</li>
+<li>Support for education, travel, and business payments</li>
+<li>Secure and compliant transactions</li>
+<li>Quick processing time</li>
+</ul>
+
+<p>We ensure safe and reliable cross-border transactions.</p>
+`,
+
+faq: `
+<h2>Frequently Asked Questions</h2>
+
+<div class="accordion-item">
+    <div class="accordion-header">1. What is a Forex Card?</div>
+    <div class="accordion-body">It is a prepaid card used for international travel expenses.</div>
+</div>
+
+<div class="accordion-item">
+    <div class="accordion-header">2. Can I reload my Forex Card?</div>
+    <div class="accordion-body">Yes, it can be reloaded online or at branches.</div>
+</div>
+
+<div class="accordion-item">
+    <div class="accordion-header">3. Are forex transactions secure?</div>
+    <div class="accordion-body">Yes, all transactions are encrypted and monitored.</div>
+</div>
+`
+};
+
+
+// LOAD CONTENT
+function loadForex(type) {
+    document.getElementById("forexContentBox").innerHTML = forexData[type];
+    activateAccordion();
+}
+
+
+// ACCORDION
+function activateAccordion() {
+    document.querySelectorAll(".accordion-header").forEach(header => {
+        header.onclick = () => {
+            const body = header.nextElementSibling;
+            body.style.display = body.style.display === "block" ? "none" : "block";
+        };
+    });
+}
+
+
+// MENU CLICK
+document.querySelectorAll(".menu-item").forEach(item => {
+    item.addEventListener("click", () => {
+
+        document.querySelectorAll(".menu-item").forEach(i => i.classList.remove("active"));
+        item.classList.add("active");
+
+        loadForex(item.dataset.type);
+    });
+});
+
+
+// DEFAULT LOAD
+loadForex("exchange");
+
+</script>
+
+</body>
+</html>

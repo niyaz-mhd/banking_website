@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Investment Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="menu">
+            <a href="index.html">Home</a>
+            <a href="personal.html">Personal</a>
+            <a href="business.html">Business</a>
+            <a href="corporate.html">Corporate</a>
+            <a href="nri.html">NRI</a>
+        </div>
+    </nav>
+</header>
+
+<section class="invest-section">
+
+    <h1>Investment Hub</h1>
+
+    <!-- SIP CALCULATOR -->
+    <div class="calculator-box">
+
+        <h2>SIP Calculator</h2>
+
+        <label>Monthly Investment (₹)</label>
+        <input type="range" id="sipAmount" min="500" max="50000" value="5000">
+        <span id="amountVal">₹5000</span>
+
+        <label>Time (Years)</label>
+        <input type="range" id="sipTime" min="1" max="30" value="10">
+        <span id="timeVal">10 Years</span>
+
+        <label>Expected Return (%)</label>
+        <input type="range" id="sipRate" min="5" max="20" value="12">
+        <span id="rateVal">12%</span>
+
+        <div class="result-box">
+            <h3>Total Investment: ₹<span id="totalInvest">0</span></h3>
+            <h3>Estimated Returns: ₹<span id="returns">0</span></h3>
+            <h2>Total Value: ₹<span id="totalValue">0</span></h2>
+        </div>
+
+        <div class="circle">
+            <div class="inner">
+                <span id="circleValue">0</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- PPF CALCULATOR -->
+    <div class="calculator-box">
+
+        <h2>PPF Calculator</h2>
+
+        <label>Yearly Investment (₹)</label>
+        <input type="range" id="ppfAmount" min="500" max="150000" value="50000">
+        <span id="ppfAmountVal">₹50000</span>
+
+        <label>Time (Years)</label>
+        <input type="range" id="ppfTime" min="5" max="15" value="15">
+        <span id="ppfTimeVal">15 Years</span>
+
+        <div class="result-box">
+            <h2>Maturity Value: ₹<span id="ppfResult">0</span></h2>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONNECT JS -->
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Auto Loan Services</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="menu">
+            <a href="index.html">Home</a>
+            <a href="personal.html">Personal</a>
+            <a href="business.html">Business</a>
+            <a href="corporate.html">Corporate</a>
+            <a href="nri.html">NRI</a>
+        </div>
+    </nav>
+</header>
+
+<section class="mobile-section">
+
+    <h1>Mobile Banking Services</h1>
+
+    <div class="mobile-container">
+
+        <!-- LEFT MENU -->
+        <div class="mobile-menu">
+            <div class="menu-item active" data-type="overview">Overview</div>
+            <div class="menu-item" data-type="features">Features</div>
+            <div class="menu-item" data-type="security">Security</div>
+            <div class="menu-item" data-type="faq">FAQs</div>
+        </div>
+
+        <!-- RIGHT CONTENT -->
+        <div class="mobile-content">
+            <div id="mobileContentBox"></div>
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+// DATA
+const mobileData = {
+
+overview: `
+<h2>Mobile Banking Overview</h2>
+<p>Mobile banking allows you to manage your finances anytime, anywhere using your smartphone. With our secure mobile app, you can access all banking services with ease.</p>
+
+<p>From checking balances to transferring funds, paying bills, and investing, everything is available at your fingertips.</p>
+
+<ul>
+<li>24/7 account access</li>
+<li>Instant fund transfers</li>
+<li>Bill payments and recharges</li>
+<li>Card management</li>
+<li>Investment tracking</li>
+</ul>
+`,
+
+features: `
+<h2>Key Features</h2>
+<ul>
+<li>View account balance and transactions</li>
+<li>Transfer money via UPI, IMPS, NEFT</li>
+<li>Pay utility bills and recharge mobile</li>
+<li>Block/unblock cards instantly</li>
+<li>Apply for loans and open deposits</li>
+<li>Real-time alerts and notifications</li>
+</ul>
+
+<p>The mobile banking app is designed for speed, convenience, and ease of use.</p>
+`,
+
+security: `
+<h2>Security Features</h2>
+<p>Your security is our priority. Our mobile banking platform uses advanced security technologies.</p>
+
+<ul>
+<li>Two-factor authentication (OTP)</li>
+<li>Biometric login (Fingerprint / Face ID)</li>
+<li>Encrypted transactions</li>
+<li>Secure login credentials</li>
+<li>Automatic logout for inactivity</li>
+</ul>
+
+<p>Always ensure you keep your login details confidential.</p>
+`,
+
+faq: `
+<h2>Frequently Asked Questions</h2>
+
+<div class="accordion-item">
+    <div class="accordion-header">1. Is mobile banking safe?</div>
+    <div class="accordion-body">Yes, it uses advanced encryption and authentication.</div>
+</div>
+
+<div class="accordion-item">
+    <div class="accordion-header">2. Can I transfer money instantly?</div>
+    <div class="accordion-body">Yes, using UPI and IMPS services.</div>
+</div>
+
+<div class="accordion-item">
+    <div class="accordion-header">3. What if I lose my phone?</div>
+    <div class="accordion-body">Immediately block access via net banking or contact support.</div>
+</div>
+`
+};
+
+
+// LOAD CONTENT
+function loadMobile(type) {
+    document.getElementById("mobileContentBox").innerHTML = mobileData[type];
+    activateAccordion();
+}
+
+
+// ACCORDION
+function activateAccordion() {
+    document.querySelectorAll(".accordion-header").forEach(header => {
+        header.onclick = () => {
+            const body = header.nextElementSibling;
+            body.style.display = body.style.display === "block" ? "none" : "block";
+        };
+    });
+}
+
+
+// MENU CLICK
+document.querySelectorAll(".menu-item").forEach(item => {
+    item.addEventListener("click", () => {
+
+        document.querySelectorAll(".menu-item").forEach(i => i.classList.remove("active"));
+        item.classList.add("active");
+
+        loadMobile(item.dataset.type);
+    });
+});
+
+
+// DEFAULT LOAD
+loadMobile("overview");
+
+</script>
+
+
+</body>
+</html>

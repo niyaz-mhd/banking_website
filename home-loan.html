@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Banking - Axis Bank</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="menu">
+            <a href="index.html">Home</a>
+            <a href="business.html">Business</a>
+            <a href="corporate.html">Corporate</a>
+            <a href="nri.html">NRI</a>
+            <a href="aboutus.html">About Us</a>
+        </div>
+
+        <button class="net_bank">
+            <a href="net-banking.html">Net Banking</a>
+        </button>
+    </nav>
+</header>
+
+<!-- PERSONAL HERO -->
+<section class="personal-hero">
+    <h1>Personal Banking</h1>
+    <p>Simple, secure, and smart banking for your everyday needs</p>
+</section>
+
+<section class="loan-section">
+
+    <h1>Home Loan Services</h1>
+
+    <div class="loan-container">
+
+        <!-- LEFT MENU -->
+        <div class="loan-menu">
+            <div class="menu-item active" data-type="overview">Loan Overview</div>
+            <div class="menu-item" data-type="eligibility">Eligibility</div>
+            <div class="menu-item" data-type="documents">Required Documents</div>
+            <div class="menu-item" data-type="faq">FAQs</div>
+        </div>
+
+        <!-- RIGHT CONTENT -->
+        <div class="loan-content">
+            <div id="loanContentBox"></div>
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+// DATA (LONG CONTENT)
+const loanData = {
+
+overview: `
+<h2>Home Loan Overview</h2>
+<p>A home loan is a financial solution that enables individuals to purchase, construct, or renovate residential property. Our home loans come with competitive interest rates, flexible repayment tenures, and quick approval processes.</p>
+
+<p>We provide customized loan solutions based on your income profile, repayment capacity, and property value. With digital processing and minimal paperwork, customers can easily apply and track their loan status online.</p>
+
+<ul>
+<li>Loan tenure up to 30 years</li>
+<li>Attractive interest rates starting from 8.5% p.a.</li>
+<li>Quick approval and disbursal</li>
+<li>Balance transfer facility available</li>
+<li>Tax benefits under applicable laws</li>
+</ul>
+`,
+
+eligibility: `
+<h2>Eligibility Criteria</h2>
+<p>To apply for a home loan, applicants must meet certain eligibility criteria based on age, income, and employment type.</p>
+
+<ul>
+<li>Age: 21 to 65 years</li>
+<li>Stable income source (salaried/self-employed)</li>
+<li>Minimum work experience: 2 years</li>
+<li>Good credit score (750+ recommended)</li>
+<li>Property must meet legal and technical norms</li>
+</ul>
+
+<p>The final loan amount depends on your repayment capacity, monthly income, and existing liabilities.</p>
+`,
+
+documents: `
+<h2>Required Documents</h2>
+<p>Applicants need to submit the following documents during the loan process:</p>
+
+<ul>
+<li>Identity proof (Aadhar, PAN)</li>
+<li>Address proof</li>
+<li>Income proof (salary slips / ITR)</li>
+<li>Bank statements (last 6 months)</li>
+<li>Property documents</li>
+<li>Employment proof</li>
+</ul>
+
+<p>Additional documents may be required based on the applicant profile.</p>
+`,
+
+faq: `
+<h2>Frequently Asked Questions</h2>
+
+<div class="accordion-item">
+    <div class="accordion-header">1. How long does loan approval take?</div>
+    <div class="accordion-body">Usually 3–7 working days depending on document verification.</div>
+</div>
+
+<div class="accordion-item">
+    <div class="accordion-header">2. Can I prepay my loan?</div>
+    <div class="accordion-body">Yes, prepayment is allowed with minimal or no charges.</div>
+</div>
+
+<div class="accordion-item">
+    <div class="accordion-header">3. What is EMI?</div>
+    <div class="accordion-body">EMI is the fixed monthly payment towards loan repayment.</div>
+</div>
+`
+};
+
+
+// LOAD CONTENT
+function loadLoan(type) {
+    const box = document.getElementById("loanContentBox");
+    box.innerHTML = loanData[type];
+
+    activateAccordion();
+}
+
+
+// ACCORDION
+function activateAccordion() {
+    document.querySelectorAll(".accordion-header").forEach(header => {
+        header.onclick = () => {
+            const body = header.nextElementSibling;
+            body.style.display = body.style.display === "block" ? "none" : "block";
+        };
+    });
+}
+
+
+// MENU CLICK
+document.querySelectorAll(".menu-item").forEach(item => {
+    item.addEventListener("click", () => {
+
+        document.querySelectorAll(".menu-item").forEach(i => i.classList.remove("active"));
+        item.classList.add("active");
+
+        loadLoan(item.dataset.type);
+    });
+});
+
+
+// DEFAULT LOAD
+loadLoan("overview");
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Banking - Axis Bank</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="menu">
+            <a href="index.html">Home</a>
+            <a href="business.html">Business</a>
+            <a href="corporate.html">Corporate</a>
+            <a href="nri.html">NRI</a>
+            <a href="aboutus.html">About Us</a>
+        </div>
+
+        <button class="net_bank">
+            <a href="net-banking.html">Net Banking</a>
+        </button>
+    </nav>
+</header>
+
+<section class="fd-section">
+
+    <h1>Fixed Deposit Services</h1>
+
+    <div class="fd-container">
+
+        <!-- LEFT MENU -->
+        <div class="fd-menu">
+            <div class="menu-item active" data-type="overview">Overview</div>
+            <div class="menu-item" data-type="features">Features</div>
+            <div class="menu-item" data-type="rates">Interest Rates</div>
+            <div class="menu-item" data-type="faq">FAQs</div>
+        </div>
+
+        <!-- RIGHT CONTENT -->
+        <div class="fd-content">
+            <div id="fdContentBox"></div>
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+// DATA (LONG CONTENT)
+const fdData = {
+
+overview: `
+<h2>Fixed Deposit Overview</h2>
+<p>A Fixed Deposit (FD) is a secure investment option that allows you to earn guaranteed returns over a fixed tenure. It is ideal for individuals looking for stable income and capital protection.</p>
+
+<p>With flexible tenure options ranging from 7 days to 10 years, fixed deposits provide a safe way to grow your savings without exposure to market risks.</p>
+
+<ul>
+<li>Guaranteed returns with zero market risk</li>
+<li>Flexible tenure options</li>
+<li>Higher interest rates than savings accounts</li>
+<li>Auto-renewal facility available</li>
+<li>Loan against FD facility</li>
+</ul>
+`,
+
+features: `
+<h2>Key Features</h2>
+<p>Our Fixed Deposit products are designed to offer flexibility, convenience, and maximum returns.</p>
+
+<ul>
+<li>Interest payout options: Monthly, Quarterly, or at Maturity</li>
+<li>Senior citizens get additional interest benefits</li>
+<li>Nomination facility available</li>
+<li>Premature withdrawal allowed (with conditions)</li>
+<li>Online booking and management</li>
+</ul>
+
+<p>You can open and manage your FD easily through net banking or mobile banking platforms.</p>
+`,
+
+rates: `
+<h2>Interest Rates</h2>
+<p>Interest rates vary based on tenure and customer category.</p>
+
+<ul>
+<li>7 days – 45 days: 3.5% p.a.</li>
+<li>46 days – 1 year: 5.5% p.a.</li>
+<li>1 year – 5 years: 6.75% p.a.</li>
+<li>Above 5 years: 7.25% p.a.</li>
+</ul>
+
+<p>Senior citizens receive an additional 0.5% interest on applicable tenures.</p>
+`,
+
+faq: `
+<h2>Frequently Asked Questions</h2>
+
+<div class="accordion-item">
+    <div class="accordion-header">1. What is minimum FD amount?</div>
+    <div class="accordion-body">Minimum deposit starts from ₹1000.</div>
+</div>
+
+<div class="accordion-item">
+    <div class="accordion-header">2. Can I withdraw before maturity?</div>
+    <div class="accordion-body">Yes, but a penalty may apply.</div>
+</div>
+
+<div class="accordion-item">
+    <div class="accordion-header">3. Is FD safe?</div>
+    <div class="accordion-body">Yes, FDs are one of the safest investment options.</div>
+</div>
+`
+};
+
+
+// LOAD CONTENT
+function loadFD(type) {
+    const box = document.getElementById("fdContentBox");
+    box.innerHTML = fdData[type];
+
+    activateAccordion();
+}
+
+
+// ACCORDION
+function activateAccordion() {
+    document.querySelectorAll(".accordion-header").forEach(header => {
+        header.onclick = () => {
+            const body = header.nextElementSibling;
+            body.style.display = body.style.display === "block" ? "none" : "block";
+        };
+    });
+}
+
+
+// MENU CLICK
+document.querySelectorAll(".menu-item").forEach(item => {
+    item.addEventListener("click", () => {
+
+        document.querySelectorAll(".menu-item").forEach(i => i.classList.remove("active"));
+        item.classList.add("active");
+
+        loadFD(item.dataset.type);
+    });
+});
+
+
+// DEFAULT LOAD
+loadFD("overview");
+
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Auto Loan Services</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="menu">
+            <a href="index.html">Home</a>
+            <a href="personal.html">Personal</a>
+            <a href="business.html">Business</a>
+            <a href="corporate.html">Corporate</a>
+            <a href="nri.html">NRI</a>
+        </div>
+    </nav>
+</header>
+
+<section class="auto-section">
+
+    <h1>Auto Loan Services</h1>
+
+    <div class="auto-container">
+
+        <!-- LEFT MENU -->
+        <div class="auto-menu">
+            <div class="menu-item active" data-type="overview">Overview</div>
+            <div class="menu-item" data-type="eligibility">Eligibility</div>
+            <div class="menu-item" data-type="documents">Documents</div>
+            <div class="menu-item" data-type="faq">FAQs</div>
+        </div>
+
+        <!-- RIGHT CONTENT -->
+        <div class="auto-content">
+            <div id="autoContentBox"></div>
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+// DATA
+const autoData = {
+
+overview: `
+<h2>Auto Loan Overview</h2>
+<p>An auto loan helps you finance the purchase of your dream vehicle with ease. Whether you are buying a new car or a used vehicle, our loan solutions offer flexibility, affordability, and quick processing.</p>
+
+<p>With competitive interest rates and minimal documentation, you can get instant approval and drive home your vehicle without financial stress.</p>
+
+<ul>
+<li>Loan tenure up to 7 years</li>
+<li>Up to 90% vehicle financing</li>
+<li>Quick approval and disbursal</li>
+<li>Flexible EMI options</li>
+<li>Available for new and used cars</li>
+</ul>
+`,
+
+eligibility: `
+<h2>Eligibility Criteria</h2>
+<p>Applicants must meet the following criteria to apply for an auto loan:</p>
+
+<ul>
+<li>Age between 21 to 65 years</li>
+<li>Stable income source</li>
+<li>Minimum work experience of 1–2 years</li>
+<li>Good credit score (700+ recommended)</li>
+<li>Valid KYC documents</li>
+</ul>
+
+<p>Loan amount depends on your income, repayment capacity, and vehicle value.</p>
+`,
+
+documents: `
+<h2>Required Documents</h2>
+<p>You need to provide the following documents:</p>
+
+<ul>
+<li>Identity proof (Aadhar, PAN)</li>
+<li>Address proof</li>
+<li>Income proof (salary slips / ITR)</li>
+<li>Bank statements (last 6 months)</li>
+<li>Vehicle quotation from dealer</li>
+</ul>
+
+<p>Additional documents may be required based on applicant profile.</p>
+`,
+
+faq: `
+<h2>Frequently Asked Questions</h2>
+
+<div class="accordion-item">
+    <div class="accordion-header">1. How long does approval take?</div>
+    <div class="accordion-body">Usually within 24–48 hours.</div>
+</div>
+
+<div class="accordion-item">
+    <div class="accordion-header">2. Can I prepay the loan?</div>
+    <div class="accordion-body">Yes, prepayment is allowed with minimal charges.</div>
+</div>
+
+<div class="accordion-item">
+    <div class="accordion-header">3. Is insurance mandatory?</div>
+    <div class="accordion-body">Yes, vehicle insurance is required.</div>
+</div>
+`
+};
+
+
+// LOAD CONTENT
+function loadAuto(type) {
+    const box = document.getElementById("autoContentBox");
+    box.innerHTML = autoData[type];
+
+    activateAccordion();
+}
+
+
+// ACCORDION
+function activateAccordion() {
+    document.querySelectorAll(".accordion-header").forEach(header => {
+        header.onclick = () => {
+            const body = header.nextElementSibling;
+            body.style.display = body.style.display === "block" ? "none" : "block";
+        };
+    });
+}
+
+
+// MENU CLICK
+document.querySelectorAll(".menu-item").forEach(item => {
+    item.addEventListener("click", () => {
+
+        document.querySelectorAll(".menu-item").forEach(i => i.classList.remove("active"));
+        item.classList.add("active");
+
+        loadAuto(item.dataset.type);
+    });
+});
+
+
+// DEFAULT LOAD
+loadAuto("overview");
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Axis Bank | Secure Login</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .login-wrapper {
+            background: linear-gradient(135deg, #8c0f3a, #5a0022);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .login-card {
+            background: white;
+            padding: 40px;
+            width: 380px;
+            border-radius: 12px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        .login-card h1 { color: var(--axis-maroon); margin-bottom: 5px; font-family: 'Georgia', serif; }
+        .login-card p { color: #666; font-size: 14px; margin-bottom: 25px; }
+        
+        .input-box { text-align: left; margin-bottom: 20px; }
+        .input-box label { display: block; font-weight: bold; font-size: 13px; color: #333; margin-bottom: 5px; }
+        .input-box input { 
+            width: 100%; 
+            padding: 12px; 
+            border: 1px solid #ccc; 
+            border-radius: 4px; 
+            font-size: 16px;
+        }
+        
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background: var(--axis-maroon);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-login:hover { background: #7a0c30; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+
+        .links-container { margin-top: 20px; border-top: 1px solid #eee; padding-top: 20px; }
+        .links-container a { 
+            display: block; 
+            color: var(--axis-maroon); 
+            text-decoration: none; 
+            font-size: 13px; 
+            margin-bottom: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .links-container a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="login-wrapper">
+        <div class="login-card">
+            <h1>AXIS BANK</h1>
+            <p>Secure Net Banking Login</p>
+            
+            <form id="loginForm">
+                <div class="input-box">
+                    <label>Customer ID / Login ID</label>
+                    <input type="text" id="username" placeholder="Enter your ID" required>
+                </div>
+                <div class="input-box">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="Enter Password" required>
+                </div>
+                <button type="submit" class="btn-login">LOGIN</button>
+            </form>
+
+            <div class="links-container">
+                <a onclick="handleForgotPass()">Forgot Password?</a>
+                <a  href="register.html" onclick="handleRegistration() ">New User? Register Now</a>
+                <a href="index.html" style="color: #666; font-weight: normal;">← Back to Home</a>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

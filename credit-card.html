@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Banking - Axis Bank</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="menu">
+            <a href="index.html">Home</a>
+            <a href="business.html">Business</a>
+            <a href="corporate.html">Corporate</a>
+            <a href="nri.html">NRI</a>
+            <a href="aboutus.html">About Us</a>
+        </div>
+
+        <button class="net_bank">
+            <a href="net-banking.html">Net Banking</a>
+        </button>
+    </nav>
+</header>
+
+<section class="credit-section">
+
+    <h1>Credit Card Services</h1>
+
+    <div class="credit-container">
+
+        <!-- LEFT MENU -->
+        <div class="credit-menu">
+            <div class="menu-item active" data-type="otp">Authenticate (OTP)</div>
+            <div class="menu-item" data-type="pin">Generate PIN</div>
+            <div class="menu-item" data-type="block">Block Card</div>
+            <div class="menu-item" data-type="benefits">Card Benefits</div>
+        </div>
+
+        <!-- RIGHT CONTENT -->
+        <div class="credit-content">
+            <div id="accordionContainer"></div>
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+// DATA
+const data = {
+    otp: [
+        { q: "How to authenticate using OTP?", a: "Enter OTP sent to your registered mobile." },
+        { q: "Why OTP is required?", a: "It ensures secure transactions." }
+    ],
+
+    pin: [
+        { q: "Generate PIN via ATM?", a: "Insert card → Create PIN → Enter OTP → Set PIN." },
+        { q: "Generate PIN via Net Banking?", a: "Login → Cards → Generate PIN." }
+    ],
+
+    block: [
+        { q: "How to block card?", a: "Login → Card services → Block card." },
+        { q: "Replacement card?", a: "Yes, new card will be issued." }
+    ],
+
+    benefits: [
+        { q: "Cashback benefits?", a: "Earn cashback on purchases." },
+        { q: "Reward points?", a: "Redeem points for offers." }
+    ]
+};
+
+
+// LOAD CONTENT
+function loadContent(type) {
+    const container = document.getElementById("accordionContainer");
+    container.innerHTML = "";
+
+    data[type].forEach(item => {
+        const div = document.createElement("div");
+        div.classList.add("accordion-item");
+
+        div.innerHTML = `
+            <div class="accordion-header">${item.q}</div>
+            <div class="accordion-body">${item.a}</div>
+        `;
+
+        container.appendChild(div);
+    });
+
+    activateAccordion();
+}
+
+
+// ACCORDION
+function activateAccordion() {
+    document.querySelectorAll(".accordion-header").forEach(header => {
+        header.onclick = () => {
+            const body = header.nextElementSibling;
+            body.style.display = body.style.display === "block" ? "none" : "block";
+        };
+    });
+}
+
+
+// MENU CLICK
+document.querySelectorAll(".menu-item").forEach(item => {
+    item.addEventListener("click", () => {
+
+        document.querySelectorAll(".menu-item").forEach(i => i.classList.remove("active"));
+        item.classList.add("active");
+
+        loadContent(item.dataset.type);
+    });
+});
+
+
+// DEFAULT LOAD
+loadContent("otp");
+
+</script>
+
+
+</body>
+</html>

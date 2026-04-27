@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Insurance Services</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="menu">
+            <a href="index.html">Home</a>
+            <a href="personal.html">Personal</a>
+            <a href="business.html">Business</a>
+            <a href="corporate.html">Corporate</a>
+            <a href="nri.html">NRI</a>
+        </div>
+    </nav>
+</header>
+
+<section class="insurance-section">
+
+    <h1>Insurance Services</h1>
+
+    <div class="insurance-container">
+
+        <!-- LEFT MENU -->
+        <div class="insurance-menu">
+            <div class="menu-item active" data-type="life">Life Insurance</div>
+            <div class="menu-item" data-type="health">Health Insurance</div>
+            <div class="menu-item" data-type="vehicle">Vehicle Insurance</div>
+            <div class="menu-item" data-type="faq">FAQs</div>
+        </div>
+
+        <!-- RIGHT CONTENT -->
+        <div class="insurance-content">
+            <div id="insuranceContentBox"></div>
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+// DATA
+const insuranceData = {
+
+life: `
+<h2>Life Insurance</h2>
+<p>Life insurance provides financial protection to your family in case of unforeseen events. It ensures that your loved ones remain financially secure even in your absence.</p>
+
+<ul>
+<li>High coverage at affordable premiums</li>
+<li>Flexible policy terms</li>
+<li>Tax benefits under applicable laws</li>
+<li>Option to add riders for extra protection</li>
+</ul>
+
+<p>Choose from term plans, endowment plans, and investment-linked insurance plans.</p>
+`,
+
+health: `
+<h2>Health Insurance</h2>
+<p>Health insurance covers medical expenses including hospitalization, treatments, and surgeries. It protects you from high healthcare costs.</p>
+
+<ul>
+<li>Cashless treatment at network hospitals</li>
+<li>Coverage for critical illnesses</li>
+<li>Family floater plans available</li>
+<li>Pre and post hospitalization cover</li>
+</ul>
+
+<p>Stay protected against rising medical costs with comprehensive health plans.</p>
+`,
+
+vehicle: `
+<h2>Vehicle Insurance</h2>
+<p>Vehicle insurance provides financial protection against damages, theft, or accidents involving your vehicle.</p>
+
+<ul>
+<li>Comprehensive and third-party plans</li>
+<li>Quick claim settlement</li>
+<li>Cashless repairs at authorized garages</li>
+<li>No Claim Bonus benefits</li>
+</ul>
+
+<p>Secure your vehicle with reliable insurance coverage.</p>
+`,
+
+faq: `
+<h2>Frequently Asked Questions</h2>
+
+<div class="accordion-item">
+    <div class="accordion-header">1. Why is insurance important?</div>
+    <div class="accordion-body">It provides financial protection against unexpected events.</div>
+</div>
+
+<div class="accordion-item">
+    <div class="accordion-header">2. Can I buy insurance online?</div>
+    <div class="accordion-body">Yes, you can purchase policies online easily.</div>
+</div>
+
+<div class="accordion-item">
+    <div class="accordion-header">3. Are premiums refundable?</div>
+    <div class="accordion-body">Depends on policy terms and conditions.</div>
+</div>
+`
+};
+
+
+// LOAD CONTENT
+function loadInsurance(type) {
+    document.getElementById("insuranceContentBox").innerHTML = insuranceData[type];
+    activateAccordion();
+}
+
+
+// ACCORDION
+function activateAccordion() {
+    document.querySelectorAll(".accordion-header").forEach(header => {
+        header.onclick = () => {
+            const body = header.nextElementSibling;
+            body.style.display = body.style.display === "block" ? "none" : "block";
+        };
+    });
+}
+
+
+// MENU CLICK
+document.querySelectorAll(".menu-item").forEach(item => {
+    item.addEventListener("click", () => {
+
+        document.querySelectorAll(".menu-item").forEach(i => i.classList.remove("active"));
+        item.classList.add("active");
+
+        loadInsurance(item.dataset.type);
+    });
+});
+
+
+// DEFAULT LOAD
+loadInsurance("life");
+
+</script>
+
+</body>
+</html>
